@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EL CUÑAO — Sabiduría ibérica bajo demanda</title>
+<meta name="description" content="Generador oficial de frases de cuñado. Pulsa el botón y recibe la verdad absoluta.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --hueso:#f3efe4;
+  --rojo:#c0181f;
+  --tinta:#231f1c;
+  --mostaza:#e0a51b;
+  --verde:#1c5c3a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--hueso);
+  background-image:
+    linear-gradient(rgba(35,31,28,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(35,31,28,.05) 1px, transparent 1px);
+  background-size:26px 26px;
+  color:var(--tinta);
+  font-family:'IBM Plex Mono',monospace;
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;
+  padding:34px 18px 26px;
+}
+h1{
+  font-family:'Anton',sans-serif;
+  font-size:clamp(3rem,12vw,5.5rem);
+  color:var(--rojo);
+  letter-spacing:.04em;line-height:.9;
+  text-transform:uppercase;
+}
+.sub{font-size:.75rem;letter-spacing:.18em;margin:12px 0 30px;color:var(--verde);font-weight:700}
+.frase{
+  width:100%;max-width:620px;
+  min-height:190px;
+  background:#fdfdfb;
+  border:2px solid var(--tinta);
+  box-shadow:8px 8px 0 var(--tinta);
+  display:flex;align-items:center;justify-content:center;
+  padding:30px 26px;
+  position:relative;
+  margin-bottom:30px;
+}
+.frase::before{
+  content:"";position:absolute;inset:8px;
+  border:2px dotted #cfcaba;pointer-events:none;
+}
+.frase p{
+  font-family:'Permanent Marker',cursive;
+  font-size:clamp(1.3rem,4.5vw,1.9rem);
+  line-height:1.35;
+  transform:rotate(-1.5deg);
+  position:relative;z-index:1;
+}
+.boton{
+  font-family:'Anton',sans-serif;
+  font-size:clamp(1.2rem,4vw,1.6rem);
+  letter-spacing:.06em;text-transform:uppercase;
+  background:var(--rojo);color:var(--hueso);
+  border:3px solid var(--tinta);
+  box-shadow:6px 6px 0 var(--tinta);
+  padding:16px 36px;cursor:pointer;
+  transition:transform .07s, box-shadow .07s;
+}
+.boton:hover{transform:translate(2px,2px);box-shadow:4px 4px 0 var(--tinta)}
+.boton:active{transform:translate(5px,5px);box-shadow:1px 1px 0 var(--tinta)}
+.boton:focus-visible{outline:3px solid var(--mostaza);outline-offset:3px}
+.acciones{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.mini{
+  font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:.75rem;
+  letter-spacing:.08em;background:#fffdf6;color:var(--tinta);
+  border:2px solid var(--tinta);box-shadow:3px 3px 0 var(--tinta);
+  padding:9px 14px;cursor:pointer;text-decoration:none;
+  transition:transform .07s, box-shadow .07s;
+}
+.mini:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--tinta)}
+.contador{margin-top:26px;font-size:.72rem;letter-spacing:.12em;color:var(--verde)}
+footer{margin-top:auto;padding-top:34px;font-size:.68rem;letter-spacing:.1em;opacity:.75;line-height:1.9}
+</style>
+</head>
+<body>
+
+<h1>El Cuñao</h1>
+<div class="sub">SABIDURÍA IBÉRICA BAJO DEMANDA · NIVEL SOBREMESA</div>
+
+<div class="frase"><p id="frase">Pulsa el botón. La verdad te espera.</p></div>
+
+<button class="boton" onclick="perla()">Dame sabiduría</button>
+
+<div class="acciones">
+  <button class="mini" onclick="copiar()" id="btncopiar">📋 COPIAR</button>
+  <a class="mini" id="btnwasap" href="#" target="_blank" rel="noopener">🟢 MANDAR POR WHATSAPP</a>
+</div>
+
+<div class="contador">PERLAS SOLTADAS: <span id="n">0</span></div>
+
+<footer>
+  EL CUÑAO no se hace responsable de discusiones familiares, cenas arruinadas<br>
+  ni inversiones en criptomonedas · Contenido validado en barra de bar
+</footer>
+
+<script>
+const FRASES=[
+"Eso te lo hace mi primo por la mitad.",
+"A mí me lo dijo uno que trabaja en eso.",
+"Yo el gimnasio no lo necesito: yo ando mucho.",
+"Eso antes no pasaba.",
+"Yo con un Excel te monto eso en una tarde.",
+"Si yo no me llego a lesionar, ahora mismo estoy en Primera.",
+"El truco es ir al banco y negociar. La gente es que no negocia.",
+"Eso es todo marketing.",
+"Con lo que vale la entrada te compras una tele y lo ves mejor en casa.",
+"Yo el GPS no lo uso: yo me oriento.",
+"Comprar es tirar el dinero. Alquilar, también. Lo mío: heredar.",
+"A ese restaurante ni vayas, que yo conozco al dueño.",
+"El vino caro es para los que no saben beber.",
+"Eso en Alemania no pasa.",
+"Yo lo dije en su momento y nadie me hizo caso.",
+"El fútbol moderno me lo han matado.",
+"Bitcoin tenías que haber comprado cuando yo te lo dije.",
+"La siesta de veinte minutos alarga la vida. Está demostrado.",
+"Eso se arregla con dos tornillos. No pagues a nadie.",
+"Yo en mi época estudiaba Y trabajaba. Y sin quejarme.",
+"Aparta, que la barbacoa la enciendo yo.",
+"El médico me dijo que con mis pulsaciones podía haber sido profesional.",
+"Eso no es cambio climático: es que antes los veranos eran más largos.",
+"El aire acondicionado, a 24. Me lo dijo un instalador.",
+"Esa empresa la levantaba yo con dos cambios.",
+"Inglés no hablo, pero yo me entiendo con todo el mundo.",
+"Yo sé una gasolinera donde está veinte céntimos más barata.",
+"Eso es porque no interesa.",
+"Te lo digo yo.",
+"España es el mejor país del mundo. Lo que pasa es que no lo sabemos vender.",
+"Al niño lo apunto a tenis, que ahí está el dinero.",
+"Messi muy bien, pero un martes de noviembre en un campo embarrado quiero verlo yo.",
+"Hazte funcionario y vive.",
+"La cerveza de aquí está bien, pero donde esté la de mi pueblo...",
+"Yo es que los videojuegos los veo una pérdida de tiempo. Bueno, va, una partidita.",
+"El secreto de la tortilla es el que te voy a contar ahora, atento.",
+"Los coches de antes eran de chapa de verdad. Por eso duraban.",
+"Una caña no es alcohol: es alimento.",
+"Yo a la inteligencia artificial no le veo futuro.",
+"Eso lo arreglaba yo en dos tardes.",
+"El colesterol es un invento de las farmacéuticas. Pásame el chorizo.",
+"Las autopistas las hacen con curvas a propósito para que gastes más gasolina.",
+"Yo es que tengo mucho ojo para los negocios. Lo que no tengo es capital.",
+"De política no hablo... pero te voy a decir una cosa.",
+"El café de máquina de mi curro es mejor que el de muchas cafeterías de esas modernas."
+];
+let bolsa=[],total=0;
+function perla(){
+  if(bolsa.length===0){bolsa=[...FRASES].sort(()=>Math.random()-.5);}
+  const f=bolsa.pop();
+  total++;
+  document.getElementById('frase').textContent=f;
+  document.getElementById('n').textContent=total;
+  const url=location.href.split('#')[0];
+  document.getElementById('btnwasap').href=
+    'https://wa.me/?text='+encodeURIComponent('🍷 '+f+' — EL CUÑAO dixit. Recibe tú también la verdad: '+url);
+}
+function copiar(){
+  const t=document.getElementById('frase').textContent;
+  navigator.clipboard.writeText(t).then(()=>{
+    const b=document.getElementById('btncopiar');
+    b.textContent='✔ COPIADO';
+    setTimeout(()=>b.textContent='📋 COPIAR',1200);
+  });
+}
+</script>
+
+</body>
+</html>
